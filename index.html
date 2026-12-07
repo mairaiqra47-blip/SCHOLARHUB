@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ScholarHub | Scholarship Management System</title>
+    <meta name="description"
+        content="A premium scholarship management system: discover, apply, track and manage scholarships in one place.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ============ NAVBAR ============ -->
+    <header class="nav" id="navbar">
+        <div class="container nav-inner">
+            <a href="#home" class="logo">
+                <span class="logo-mark">🎓</span> ScholarHub
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how">How It Works</a></li>
+                <li><a href="#scholarships">Scholarships</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#apply">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#apply" class="btn btn-primary btn-sm">Apply Now</a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-text reveal">
+                <span class="section-tag">Scholarship Management System</span>
+                <h1>Your Path to Funding, <span>Made Simple</span></h1>
+                <p class="lead">
+                    ScholarHub connects students with the right scholarships and gives administrators
+                    a powerful, transparent system to manage applications, reviews and awards from start to finish.
+                </p>
+                <div class="hero-actions">
+                    <a href="#apply" class="btn btn-primary">Start Your Application →</a>
+                    <a href="#scholarships" class="btn btn-ghost">Explore Scholarships</a>
+                </div>
+                <div class="hero-badges">
+                    <span>Secure records</span>
+                    <span>Real-time tracking</span>
+                    <span>Fair merit review</span>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal">
+                <div class="blob"></div>
+                <div class="floating-card fc-1">
+                    <div class="icon-dot" style="background:#e4f8f3">✅</div>
+                    <div><b>Application Approved</b><small>Merit Scholarship 2026</small></div>
+                </div>
+                <!-- Replace with your own image: <img src="images/hero.jpg" alt="Students"> -->
+                <svg viewBox="0 0 520 430" xmlns="http://www.w3.org/2000/svg" role="img"
+                    aria-label="Scholarship illustration">
+                    <rect x="60" y="70" width="400" height="290" rx="22" fill="#ffffff" stroke="#e6eaf2"
+                        stroke-width="2" />
+                    <rect x="60" y="70" width="400" height="56" rx="22" fill="#2355d6" />
+                    <rect x="60" y="110" width="400" height="16" fill="#2355d6" />
+                    <circle cx="92" cy="98" r="8" fill="#e8b44a" />
+                    <circle cx="116" cy="98" r="8" fill="#ffffff" opacity=".6" />
+                    <rect x="90" y="150" width="150" height="16" rx="8" fill="#1b2a41" opacity=".8" />
+                    <rect x="90" y="176" width="110" height="10" rx="5" fill="#b8c9f2" />
+                    <rect x="90" y="200" width="330" height="90" rx="14" fill="#f5f7fb" />
+                    <rect x="110" y="220" width="60" height="50" rx="10" fill="#1fa88f" opacity=".85" />
+                    <rect x="186" y="224" width="120" height="10" rx="5" fill="#1b2a41" opacity=".7" />
+                    <rect x="186" y="244" width="200" height="8" rx="4" fill="#b8c9f2" />
+                    <rect x="186" y="262" width="150" height="8" rx="4" fill="#b8c9f2" />
+                    <rect x="90" y="310" width="100" height="32" rx="10" fill="#e8b44a" />
+                    <text x="140" y="332" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700"
+                        fill="#1b2a41">Apply</text>
+                    <rect x="330" y="310" width="90" height="32" rx="10" fill="#eaf0ff" />
+                    <text x="375" y="332" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700"
+                        fill="#2355d6">Track</text>
+                    <circle cx="430" cy="160" r="46" fill="#fdf1d6" />
+                    <path d="M410 160 l14 14 l26 -30" stroke="#e8b44a" stroke-width="7" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M120 40 l10 22 l22 4 l-16 14 l4 22 l-20 -11 l-20 11 l4 -22 l-16 -14 l22 -4z" fill="#e8b44a"
+                        opacity=".9" />
+                </svg>
+                <div class="floating-card fc-2">
+                    <div class="icon-dot" style="background:#eaf0ff">🎓</div>
+                    <div><b>1,240+</b><small>Students funded</small></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid reveal">
+                <div class="stat">
+                    <h3 data-count="150" data-suffix="+">0</h3>
+                    <p>Scholarship Programs</p>
+                </div>
+                <div class="stat">
+                    <h3 data-count="12000" data-suffix="+">0</h3>
+                    <p>Applications Processed</p>
+                </div>
+                <div class="stat">
+                    <h3 data-count="98" data-suffix="%">0</h3>
+                    <p>Satisfaction Rate</p>
+                </div>
+                <div class="stat">
+                    <h3 data-count="45" data-suffix="+">0</h3>
+                    <p>Partner Institutions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-tag">Features</span>
+                <h2 class="section-title">Everything You Need, in One Place</h2>
+                <p class="section-sub">A complete toolkit for students and administrators, built to be fast, fair and
+                    easy to use.</p>
+            </div>
+            <div class="features-grid">
+                <div class="card reveal">
+                    <div class="icon" style="background:#eaf0ff">🔍</div>
+                    <h3>Smart Discovery</h3>
+                    <p>Find scholarships that match your profile, grades, field of study and location with powerful
+                        filters.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="icon" style="background:#e4f8f3">📝</div>
+                    <h3>Online Applications</h3>
+                    <p>Complete, save and submit applications from any device with guided forms and document uploads.
+                    </p>
+                </div>
+                <div class="card reveal">
+                    <div class="icon" style="background:#fdf1d6">📊</div>
+                    <h3>Merit Evaluation</h3>
+                    <p>Transparent scoring rubrics and reviewer workflows ensure every candidate is judged fairly.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="icon" style="background:#fde8e8">🔔</div>
+                    <h3>Deadline Alerts</h3>
+                    <p>Automatic reminders by email and dashboard so you never miss an important scholarship deadline.
+                    </p>
+                </div>
+                <div class="card reveal">
+                    <div class="icon" style="background:#efe9ff">🔐</div>
+                    <h3>Secure Records</h3>
+                    <p>Role-based access, encrypted data and audit logs protect every student and institution.</p>
+                </div>
+                <div class="card reveal">
+                    <div class="icon" style="background:#e6f6ff">📈</div>
+                    <h3>Insightful Reports</h3>
+                    <p>Live analytics on applications, approvals and disbursements, exportable in one click.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section how" id="how">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-tag">Process</span>
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-sub">From first search to final award, the journey takes four clear steps.</p>
+            </div>
+            <div class="steps">
+                <div class="step reveal">
+                    <div class="step-num">1</div>
+                    <h4>Create Your Profile</h4>
+                    <p>Register once and add your academic record, interests and documents.</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-num">2</div>
+                    <h4>Choose & Apply</h4>
+                    <p>Browse matching scholarships and submit a complete application in minutes.</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-num">3</div>
+                    <h4>Review & Evaluate</h4>
+                    <p>Committees score applications using clear, standardized criteria.</p>
+                </div>
+                <div class="step reveal">
+                    <div class="step-num">4</div>
+                    <h4>Receive Your Award</h4>
+                    <p>Get notified instantly and track disbursement until the funds arrive.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SCHOLARSHIPS ============ -->
+    <section class="section" id="scholarships">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-tag">Opportunities</span>
+                <h2 class="section-title">Featured Scholarships</h2>
+                <p class="section-sub">Hand-picked opportunities currently open for applications.</p>
+            </div>
+
+            <div class="filters reveal" id="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="merit">Merit</button>
+                <button class="filter-btn" data-filter="need">Need-based</button>
+                <button class="filter-btn" data-filter="sports">Sports</button>
+                <button class="filter-btn" data-filter="research">Research</button>
+            </div>
+
+            <div class="scholar-grid" id="scholarGrid">
+                <article class="card scholar-card reveal" data-category="merit">
+                    <div class="scholar-img">
+                        <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="170" fill="#eaf0ff" />
+                            <circle cx="320" cy="60" r="60" fill="#dbe6ff" />
+                            <path d="M150 120 L200 40 L250 120Z" fill="#2355d6" opacity=".85" />
+                            <rect x="60" y="110" width="280" height="10" rx="5" fill="#b8c9f2" />
+                        </svg>
+                        <span class="tag">Merit</span>
+                    </div>
+                    <div class="scholar-body">
+                        <h3>Excellence Scholarship</h3>
+                        <p>Awarded to top-performing students with an outstanding academic record across all
+                            disciplines.</p>
+                        <div class="meta">
+                            <div><b>PKR.5,000</b><small>Award amount</small></div>
+                            <div style="text-align:right"><small>Deadline</small>Mar 30, 2027</div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card scholar-card reveal" data-category="need">
+                    <div class="scholar-img">
+                        <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="170" fill="#e4f8f3" />
+                            <circle cx="90" cy="60" r="50" fill="#c6f0e5" />
+                            <rect x="200" y="60" width="130" height="70" rx="10" fill="#1fa88f" opacity=".8" />
+                            <rect x="220" y="80" width="90" height="10" rx="5" fill="#fff" />
+                            <rect x="220" y="100" width="60" height="10" rx="5" fill="#fff" opacity=".7" />
+                        </svg>
+                        <span class="tag">Need-based</span>
+                    </div>
+                    <div class="scholar-body">
+                        <h3>Future Hope Grant</h3>
+                        <p>Financial support for deserving students facing economic hardship, covering tuition and
+                            books.</p>
+                        <div class="meta">
+                            <div><b>PKR.3,000</b><small>Award amount</small></div>
+                            <div style="text-align:right"><small>Deadline</small>Apr 15, 2027</div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card scholar-card reveal" data-category="sports">
+                    <div class="scholar-img">
+                        <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="170" fill="#fdf1d6" />
+                            <circle cx="200" cy="85" r="50" fill="#fbe2a3" />
+                            <path d="M170 85 Q200 50 230 85 Q200 120 170 85Z" fill="#e8b44a" />
+                            <path d="M200 35 L200 135" stroke="#1b2a41" stroke-width="2" opacity=".3" />
+                        </svg>
+                        <span class="tag">Sports</span>
+                    </div>
+                    <div class="scholar-body">
+                        <h3>Athletic Achievers Award</h3>
+                        <p>Supports student athletes who represent the institution at national and international events.
+                        </p>
+                        <div class="meta">
+                            <div><b>PKR.2,000</b><small>Award amount</small></div>
+                            <div style="text-align:right"><small>Deadline</small>May 10, 2027</div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card scholar-card reveal" data-category="research">
+                    <div class="scholar-img">
+                        <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="170" fill="#efe9ff" />
+                            <rect x="80" y="40" width="240" height="100" rx="12" fill="#fff" />
+                            <rect x="100" y="60" width="120" height="8" rx="4" fill="#8b6cf0" />
+                            <rect x="100" y="80" width="180" height="6" rx="3" fill="#c9bcf5" />
+                            <rect x="100" y="96" width="150" height="6" rx="3" fill="#c9bcf5" />
+                            <circle cx="300" cy="100" r="22" fill="#8b6cf0" opacity=".85" />
+                        </svg>
+                        <span class="tag">Research</span>
+                    </div>
+                    <div class="scholar-body">
+                        <h3>Innovation Research Fund</h3>
+                        <p>Funding for undergraduate and graduate research projects with real-world impact.</p>
+                        <div class="meta">
+                            <div><b>PKR.4,500</b><small>Award amount</small></div>
+                            <div style="text-align:right"><small>Deadline</small>Jun 01, 2027</div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card scholar-card reveal" data-category="merit">
+                    <div class="scholar-img">
+                        <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="170" fill="#e6f6ff" />
+                            <rect x="100" y="50" width="200" height="90" rx="14" fill="#2355d6" opacity=".85" />
+                            <rect x="130" y="75" width="140" height="10" rx="5" fill="#fff" />
+                            <rect x="130" y="95" width="90" height="10" rx="5" fill="#fff" opacity=".7" />
+                        </svg>
+                        <span class="tag">Merit</span>
+                    </div>
+                    <div class="scholar-body">
+                        <h3>Dean's Leadership Scholarship</h3>
+                        <p>Recognizes students who lead clubs, community projects and campus initiatives.</p>
+                        <div class="meta">
+                            <div><b>PKR.2,500</b><small>Award amount</small></div>
+                            <div style="text-align:right"><small>Deadline</small>Jul 20, 2027</div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card scholar-card reveal" data-category="need">
+                    <div class="scholar-img">
+                        <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice">
+                            <rect width="400" height="170" fill="#fde8e8" />
+                            <circle cx="200" cy="70" r="28" fill="#f2a7a7" />
+                            <path d="M150 140 Q200 90 250 140" fill="#f2a7a7" />
+                        </svg>
+                        <span class="tag">Need-based</span>
+                    </div>
+                    <div class="scholar-body">
+                        <h3>Community Care Bursary</h3>
+                        <p>Short-term bursaries to help students cover transport, housing and living essentials.</p>
+                        <div class="meta">
+                            <div><b>PKR.1,500</b><small>Award amount</small></div>
+                            <div style="text-align:right"><small>Deadline</small>Aug 05, 2027</div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="section dash" id="dashboard">
+        <div class="container dash-wrap">
+            <div class="reveal">
+                <span class="section-tag">Admin Dashboard</span>
+                <h2 class="section-title" style="color:#fff">Command Every Scholarship From One Screen</h2>
+                <p class="section-sub" style="margin:0">
+                    Administrators get a live view of applications, reviewer progress and budget usage,
+                    so decisions are faster and better informed.
+                </p>
+                <ul class="dash-points">
+                    <li>Live application pipeline with status tracking</li>
+                    <li>Reviewer assignment and scoring progress</li>
+                    <li>Budget and disbursement monitoring</li>
+                    <li>One-click exports for reports and audits</li>
+                </ul>
+            </div>
+
+            <div class="dash-panel reveal">
+                <div class="dash-top">
+                    <h4>Overview · Spring 2027</h4>
+                    <span class="pill">● Live</span>
+                </div>
+                <div class="mini-stats">
+                    <div class="mini"><small>Applications</small><b>1,284</b></div>
+                    <div class="mini"><small>Approved</small><b>342</b></div>
+                    <div class="mini"><small>Pending</small><b>218</b></div>
+                </div>
+                <div class="bars" id="bars">
+                    <div class="bar" style="height:42%"></div>
+                    <div class="bar" style="height:60%"></div>
+                    <div class="bar" style="height:48%"></div>
+                    <div class="bar" style="height:74%"></div>
+                    <div class="bar" style="height:66%"></div>
+                    <div class="bar" style="height:88%"></div>
+                    <div class="bar" style="height:78%"></div>
+                </div>
+                <div class="progress-list">
+                    <div class="progress-item"><small><span>Merit review</span><span>82%</span></small>
+                        <div class="progress"><span data-width="82%"></span></div>
+                    </div>
+                    <div class="progress-item"><small><span>Need assessment</span><span>64%</span></small>
+                        <div class="progress"><span data-width="64%"></span></div>
+                    </div>
+                    <div class="progress-item"><small><span>Budget used</span><span>47%</span></small>
+                        <div class="progress"><span data-width="47%"></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-tag">Testimonials</span>
+                <h2 class="section-title">Trusted by Students & Institutions</h2>
+                <p class="section-sub">Real experiences from people who used ScholarHub to reach their goals.</p>
+            </div>
+            <div class="testi-grid">
+                <div class="card testi reveal">
+                    <div class="quote">“</div>
+                    <p>The application process was clear and simple. I always knew what was missing and when things were
+                        due.</p>
+                    <div class="person">
+                        <div class="avatar">AR</div>
+                        <div><b>Ayesha R.</b><small>Engineering Student</small></div>
+                    </div>
+                </div>
+                <div class="card testi reveal">
+                    <div class="quote">“</div>
+                    <p>Our committee reviews are now faster and fairer. The scoring rubric keeps every reviewer aligned.
+                    </p>
+                    <div class="person">
+                        <div class="avatar" style="background:linear-gradient(135deg,#e8b44a,#f0cf7f)">MK</div>
+                        <div><b>Dr. Mahmood K.</b><small>Scholarship Coordinator</small></div>
+                    </div>
+                </div>
+                <div class="card testi reveal">
+                    <div class="quote">“</div>
+                    <p>The deadline reminders saved me twice. I received my award without a single missed step.</p>
+                    <div class="person">
+                        <div class="avatar" style="background:linear-gradient(135deg,#1fa88f,#7fd8c6)">SZ</div>
+                        <div><b>Sana Z.</b><small>Business Student</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq" style="padding-top:20px">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="section-tag">FAQ</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-wrap">
+                <div class="faq-item reveal">
+                    <button class="faq-q">Is ScholarHub free for students?</button>
+                    <div class="faq-a">
+                        <div>Yes. Creating a profile and applying to scholarships is completely free for students.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q">How long does the review process take?</button>
+                    <div class="faq-a">
+                        <div>Most applications are reviewed within 4 to 6 weeks, depending on the scholarship and the
+                            number of applicants.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q">Can I save my application and finish later?</button>
+                    <div class="faq-a">
+                        <div>Absolutely. Drafts are saved automatically, and you can return to them anytime before the
+                            deadline.</div>
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q">Which documents do I need to upload?</button>
+                    <div class="faq-a">
+                        <div>Typically a transcript, identity document, recommendation letter and a short personal
+                            statement. Each scholarship lists its exact requirements.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ APPLY / CONTACT ============ -->
+    <section class="section how" id="apply">
+        <div class="container apply-wrap">
+            <div class="apply-info reveal">
+                <span class="section-tag">Get Started</span>
+                <h3>Ready to Apply?</h3>
+                <p>Send us your details and our team will guide you through the application process and eligibility
+                    checks.</p>
+                <div class="contact-list">
+                    <div><span class="icon-dot" style="background:#eaf0ff">📧</span> support@scholarhub.edu</div>
+                    <div><span class="icon-dot" style="background:#e4f8f3">📞</span> +92 300 000 0000</div>
+                    <div><span class="icon-dot" style="background:#fdf1d6">📍</span> Student Affairs Office, Main Campus
+                    </div>
+                </div>
+            </div>
+
+            <div class="form reveal">
+                <form id="applyForm" novalidate>
+                    <div id="formContent">
+                        <div class="form-row">
+                            <div class="field" data-field="name">
+                                <label for="name">Full name</label>
+                                <input id="name" type="text" placeholder="e.g. Maira Hashmi">
+                                <span class="error">Please enter your full name.</span>
+                            </div>
+                            <div class="field" data-field="email">
+                                <label for="email">Email address</label>
+                                <input id="email" type="email" placeholder="you@example.com">
+                                <span class="error">Please enter a valid email.</span>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="field" data-field="program">
+                                <label for="program">Program</label>
+                                <select id="program">
+                                    <option value="">Select a program</option>
+                                    <option>Business & IT</option>
+                                    <option>Computer Science</option>
+                                    <option>Engineering</option>
+                                    <option>Medicine</option>
+                                    <option>Arts & Humanities</option>
+                                    <option>Other</option>
+                                </select>
+                                <span class="error">Please select your program.</span>
+                            </div>
+                            <div class="field" data-field="gpa">
+                                <label for="gpa">Current GPA (0 – 4.0)</label>
+                                <input id="gpa" type="number" step="0.01" min="0" max="4" placeholder="3.75">
+                                <span class="error">Enter a GPA between 0 and 4.0.</span>
+                            </div>
+                        </div>
+                        <div class="field" data-field="scholarship">
+                            <label for="scholarship">Scholarship of interest</label>
+                            <select id="scholarship">
+                                <option value="">Choose a scholarship</option>
+                                <option>Excellence Scholarship</option>
+                                <option>Future Hope Grant</option>
+                                <option>Athletic Achievers Award</option>
+                                <option>Innovation Research Fund</option>
+                                <option>Dean's Leadership Scholarship</option>
+                            </select>
+                            <span class="error">Please choose a scholarship.</span>
+                        </div>
+                        <div class="field">
+                            <label for="message">Short personal statement (optional)</label>
+                            <textarea id="message" placeholder="Tell us about your goals..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Submit Application</button>
+                    </div>
+
+                    <div class="success" id="successMsg">
+                        <div class="tick">✓</div>
+                        <h3>Application Received!</h3>
+                        <p style="color:var(--muted);margin-top:8px">Thank you. A confirmation has been sent to your
+                            email.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <div class="container">
+            <div class="foot-grid">
+                <div>
+                    <a href="#home" class="logo"><span class="logo-mark">🎓</span> ScholarHub</a>
+                    <p>Empowering students through transparent, efficient and fair scholarship management.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#scholarships">Scholarships</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#apply">Contact</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Newsletter</h4>
+                    <p style="margin-top:0">Get scholarship alerts straight to your inbox.</p>
+                    <div class="news">
+                        <input type="email" placeholder="Your email">
+                        <button class="btn btn-primary btn-sm" type="button">Join</button>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-bottom">© <span id="year"></span> ScholarHub. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+    <script src="script.js"></script>
+    <script src="deadlines.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScholarHub | Admin</title>
+    <link rel="stylesheet" href="admin-style.css">
+    <style>
+        :root {
+            --ink: #1b2a41;
+            --muted: #5b6b82;
+            --primary: #2355d6;
+            --teal: #1fa88f;
+            --red: #d64545;
+            --border: #e6eaf2;
+            --bg: #fdfbf7;
+            --surface: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", system-ui, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            padding: 40px 5%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 34px;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            margin-bottom: 6px;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: .92rem;
+            margin-bottom: 14px;
+        }
+
+        .back {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .pill {
+            background: #eaf0ff;
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: .9rem;
+        }
+
+        section {
+            margin-bottom: 44px;
+        }
+
+        .table-wrap {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(27, 42, 65, .08);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 820px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            font-size: .94rem;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f5f7fb;
+            color: var(--muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: .78rem;
+            letter-spacing: .06em;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .statement {
+            max-width: 260px;
+            color: var(--muted);
+            font-size: .88rem;
+        }
+
+        .msg {
+            padding: 30px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        input[type=date],
+        input[type=password] {
+            padding: 10px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font: inherit;
+            background: var(--bg);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        button {
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+        }
+
+        button.save,
+        button.login {
+            background: var(--primary);
+            color: #fff;
+            padding: 9px 18px;
+        }
+
+        button.save:hover,
+        button.login:hover {
+            background: #1a42a8;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: default;
+        }
+
+        button.ghost {
+            background: #fff;
+            color: var(--ink);
+            border: 1px solid var(--border);
+            padding: 9px 16px;
+        }
+
+        .open {
+            color: var(--teal);
+            font-weight: 600;
+        }
+
+        .closed {
+            color: var(--red);
+            font-weight: 600;
+        }
+
+        .note {
+            min-height: 1.4em;
+            margin-top: 12px;
+            font-size: .92rem;
+            font-weight: 600;
+        }
+
+        .login-card {
+            max-width: 380px;
+            margin: 60px auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 36px;
+            box-shadow: 0 10px 30px rgba(27, 42, 65, .08);
+        }
+
+        .login-card h2 {
+            margin-bottom: 8px;
+        }
+
+        .login-card input {
+            width: 100%;
+            margin: 14px 0 12px;
+        }
+
+        .login-card button {
+            width: 100%;
+        }
+
+        .field-note {
+            min-height: 1.4em;
+            color: var(--red);
+            font-size: .9rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGIN -->
+    <div id="loginBox" class="login-card" style="display:none">
+        <h2>Admin login</h2>
+        <p class="sub">Enter the admin password to view applications and change deadlines.</p>
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+        <div class="field-note" id="loginMsg"></div>
+        <button class="login" id="loginBtn">Log in</button>
+    </div>
+
+    <!-- ADMIN CONTENT (shown only after login) -->
+    <div id="adminArea" style="display:none">
+        <header>
+            <div>
+                <h1>Admin</h1>
+                <a class="back" href="/">← Back to website</a>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                <span class="pill" id="today">Loading date…</span>
+                <button class="ghost" id="logoutBtn">Log out</button>
+            </div>
+        </header>
+
+        <section>
+            <h2>Scholarship deadlines</h2>
+            <p class="sub">Pick a new date and press Save to extend a deadline. Deadlines cannot be set in the past.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scholarship</th>
+                            <th>Deadline</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="dlRows">
+                        <tr>
+                            <td colspan="4" class="msg">Loading…</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note" id="dlMsg"></div>
+        </section>
+
+        <section>
+            <h2>Applications</h2>
+            <p class="sub" id="count">Loading…</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Program</th>
+                            <th>GPA</th>
+                            <th>Scholarship</th>
+                            <th>Statement</th>
+                            <th>Submitted</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows">
+                        <tr>
+                            <td colspan="8" class="msg">Loading…</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Escapes text so that user input can never inject HTML into this page.
+        function esc(value) {
+            return String(value ?? '').replace(/[&<>"']/g, c => (
+                { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+            ));
+        }
+
+        const loginBox = document.getElementById('loginBox');
+        const adminArea = document.getElementById('adminArea');
+
+        function showLogin() {
+            adminArea.style.display = 'none';
+            loginBox.style.display = 'block';
+            document.getElementById('password').value = '';
+            document.getElementById('password').focus();
+        }
+
+        function showAdmin() {
+            loginBox.style.display = 'none';
+            adminArea.style.display = 'block';
+            loadDeadlines();
+            loadApplications();
+        }
+
+        // ---------- Login and logout ----------
+        async function doLogin() {
+            const btn = document.getElementById('loginBtn');
+            const msg = document.getElementById('loginMsg');
+            const password = document.getElementById('password').value;
+            msg.textContent = '';
+            if (!password) { msg.textContent = 'Enter the password.'; return; }
+
+            btn.disabled = true;
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password })
+                });
+                if (res.ok) {
+                    showAdmin();
+                } else {
+                    const result = await res.json();
+                    msg.textContent = result.error || 'Log in failed.';
+                }
+            } catch (err) {
+                msg.textContent = 'Server not reachable. Is app.py running?';
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        document.getElementById('loginBtn').addEventListener('click', doLogin);
+        document.getElementById('password').addEventListener('keydown', e => {
+            if (e.key === 'Enter') doLogin();
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            await fetch('/api/logout', { method: 'POST' });
+            showLogin();
+        });
+
+        // ---------- Deadlines ----------
+        async function loadDeadlines() {
+            const tbody = document.getElementById('dlRows');
+            try {
+                const res = await fetch('/api/scholarships');
+                if (!res.ok) throw new Error('Server error');
+                const data = await res.json();
+
+                document.getElementById('today').textContent = 'Today (Pakistan): ' + data.today;
+
+                tbody.innerHTML = data.scholarships.map(s => `
+        <tr>
+          <td>${esc(s.name)}</td>
+          <td><input type="date" min="${esc(data.today)}" value="${esc(s.deadline)}" data-name="${esc(s.name)}"></td>
+          <td class="${s.open ? 'open' : 'closed'}">${s.open ? 'Open' : 'Closed'}</td>
+          <td><button class="save" data-name="${esc(s.name)}">Save</button></td>
+        </tr>`).join('');
+            } catch (err) {
+                tbody.innerHTML = '<tr><td colspan="4" class="msg">Could not load deadlines. Is app.py running?</td></tr>';
+            }
+        }
+
+        document.getElementById('dlRows').addEventListener('click', async (e) => {
+            const btn = e.target.closest('button.save');
+            if (!btn) return;
+
+            const name = btn.dataset.name;
+            const value = btn.closest('tr').querySelector('input[type=date]').value;
+            const msg = document.getElementById('dlMsg');
+            msg.textContent = '';
+
+            if (!value) {
+                msg.textContent = 'Pick a date first.';
+                msg.style.color = 'var(--red)';
+                return;
+            }
+
+            btn.disabled = true;
+            try {
+                const res = await fetch('/api/scholarships/' + encodeURIComponent(name), {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ deadline: value })
+                });
+                const result = await res.json();
+                if (res.status === 401) {
+                    showLogin();
+                    return;
+                }
+                if (res.ok) {
+                    msg.textContent = `Saved: ${name} now closes on ${value}.`;
+                    msg.style.color = 'var(--teal)';
+                    await loadDeadlines();
+                } else {
+                    msg.textContent = result.error || 'Could not save.';
+                    msg.style.color = 'var(--red)';
+                }
+            } catch (err) {
+                msg.textContent = 'Server not reachable. Is app.py running?';
+                msg.style.color = 'var(--red)';
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        // ---------- Applications ----------
+        async function loadApplications() {
+            const rows = document.getElementById('rows');
+            const count = document.getElementById('count');
+            try {
+                const res = await fetch('/api/applications');
+                if (res.status === 401) { showLogin(); return; }
+                if (!res.ok) throw new Error('Server error');
+                const data = await res.json();
+
+                count.textContent = data.length + (data.length === 1 ? ' application' : ' applications');
+
+                if (data.length === 0) {
+                    rows.innerHTML = '<tr><td colspan="8" class="msg">No applications yet.</td></tr>';
+                    return;
+                }
+
+                rows.innerHTML = data.map(a => `
+        <tr>
+          <td>${esc(a.id)}</td>
+          <td>${esc(a.name)}</td>
+          <td>${esc(a.email)}</td>
+          <td>${esc(a.program)}</td>
+          <td>${esc(a.gpa)}</td>
+          <td>${esc(a.scholarship)}</td>
+          <td class="statement">${esc(a.statement)}</td>
+          <td>${esc(a.submitted_at.replace('T', ' ').slice(0, 16))}</td>
+        </tr>`).join('');
+            } catch (err) {
+                count.textContent = 'Error';
+                rows.innerHTML = '<tr><td colspan="8" class="msg">Could not load applications. Is app.py running?</td></tr>';
+            }
+        }
+
+        // On page load, check whether the admin is already logged in.
+        async function start() {
+            try {
+                const res = await fetch('/api/session');
+                const data = await res.json();
+                if (data.logged_in) showAdmin(); else showLogin();
+            } catch (err) {
+                showLogin();
+                document.getElementById('loginMsg').textContent = 'Server not reachable. Is app.py running?';
+            }
+        }
+
+        start();
+    </script>
+</body>
+
+</html>
