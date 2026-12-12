@@ -170,6 +170,17 @@ form.addEventListener('submit', async (e) => {
     document.getElementById('formContent').style.display = 'none';
     document.getElementById('successMsg').classList.add('show');
 });
+// Scholarships from the website. Names must match the database exactly.
+// Deadline format: YYYY-MM-DD. open: true = Open, false = Not open.
+// amount is shown in the admin panel only. It is not saved to the database.
+const SUGGESTED = [
+    { name: "Excellence Scholarship", deadline: "2027-03-30", open: true, amount: "PKR 5,000" },
+    { name: "Future Hope Grant", deadline: "2027-04-15", open: true, amount: "PKR 3,000" },
+    { name: "Athletic Achievers Award", deadline: "2027-05-10", open: true, amount: "PKR 2,000" },
+    { name: "Innovation Research Fund", deadline: "2027-06-01", open: true, amount: "PKR 4,500" },
+    { name: "Dean's Leadership Scholarship", deadline: "2027-07-20", open: true, amount: "PKR 2,500" },
+    { name: "Community Care Bursary", deadline: "2027-08-05", open: true, amount: "PKR 1,500" }
+];
 
 // ---------- Footer year ----------
 document.getElementById('year').textContent = new Date().getFullYear();

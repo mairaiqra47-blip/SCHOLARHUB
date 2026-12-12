@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#4F46E5">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <title>ScholarHub</title>
+    <style>
+        :root {
+            --seed: #4F46E5;
+            --bg: #f5f5fa;
+            --card: #fff;
+            --text: #1c1b1f;
+            --muted: #625f6b;
+            --line: #c9c6d3;
+            --bad: #b3261e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .app {
+            max-width: 480px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg);
+            position: relative;
+        }
+
+        .top {
+            background: var(--seed);
+            color: #fff;
+            padding: 16px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .screen {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 16px 90px;
+        }
+
+        .nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            border-top: 1px solid var(--line);
+            display: flex;
+        }
+
+        .nav button {
+            flex: 1;
+            background: none;
+            border: 0;
+            padding: 10px 4px;
+            font-size: 12px;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .nav button.active {
+            color: var(--seed);
+            font-weight: 600;
+        }
+
+        .nav .ico {
+            font-size: 20px;
+            display: block;
+        }
+
+        h2 {
+            margin: 0 0 4px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .title {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .chip {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            white-space: nowrap;
+        }
+
+        .chip.open {
+            background: #dff5e4;
+            border-color: #9bd4a8;
+            color: #1d5c2e;
+        }
+
+        .chip.closed {
+            background: #eee;
+            color: #666;
+        }
+
+        .status {
+            font-weight: 600;
+            margin: 6px 0;
+        }
+
+        .btn {
+            background: var(--seed);
+            color: #fff;
+            border: 0;
+            border-radius: 20px;
+            padding: 10px 20px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .btn:disabled {
+            background: #c9c9d4;
+            cursor: not-allowed;
+        }
+
+        .btn.ghost {
+            background: none;
+            color: var(--seed);
+            padding: 8px 12px;
+        }
+
+        .btn.wide {
+            width: 100%;
+        }
+
+        .right {
+            text-align: right;
+            margin-top: 8px;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            font-size: 16px;
+            background: #fff;
+            font-family: inherit;
+        }
+
+        .field textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .err {
+            color: var(--bad);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .auth {
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .auth .box {
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .sheet {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .4);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .sheet .panel {
+            background: var(--bg);
+            width: 100%;
+            max-width: 480px;
+            max-height: 90%;
+            overflow-y: auto;
+            border-radius: 20px 20px 0 0;
+            padding: 20px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            z-index: 20;
+            max-width: 90%;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--seed);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            margin: 16px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- LOGIN / REGISTER -->
+        <div id="authView" class="auth hidden">
+            <div class="box">
+                <div class="center" style="font-size:48px">🎓</div>
+                <h2 class="center">ScholarHub</h2>
+                <div class="field" id="fName"><label>Full name</label><input id="name"></div>
+                <div class="field"><label>Email</label><input id="email" type="email"></div>
+                <div class="field"><label>Password</label><input id="password" type="password"></div>
+                <div class="err" id="authErr"></div>
+                <button class="btn wide" id="authBtn">Log in</button>
+                <div class="right"><button class="btn ghost" id="authSwitch">New student? Create an account</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN APP -->
+        <div id="mainView" class="hidden" style="display:flex;flex-direction:column;height:100%">
+            <div class="top" id="topTitle">ScholarHub</div>
+            <div class="screen">
+                <div id="tabScholarships"></div>
+                <div id="tabApplications" class="hidden"></div>
+                <div id="tabProfile" class="hidden"></div>
+            </div>
+            <nav class="nav">
+                <button data-tab="scholarships" class="active"><span class="ico">🎓</span>Scholarships</button>
+                <button data-tab="applications"><span class="ico">📋</span>My Applications</button>
+                <button data-tab="profile"><span class="ico">👤</span>Profile</button>
+            </nav>
+        </div>
+
+    </div>
+
+    <!-- APPLY SHEET -->
+    <div id="applySheet" class="sheet hidden">
+        <div class="panel">
+            <div class="row">
+                <h2>Apply</h2><button class="btn ghost" id="applyClose">Close</button>
+            </div>
+            <div class="field"><label>Scholarship</label><select id="aScholarship"></select></div>
+            <div class="field"><label>Program</label><select id="aProgram"></select>
+                <div class="err hidden" id="eProgram">Choose a program.</div>
+            </div>
+            <div class="field"><label>GPA (0 to 4)</label><input id="aGpa" type="number" step="0.01" min="0" max="4">
+                <div class="err hidden" id="eGpa">GPA must be between 0 and 4.</div>
+            </div>
+            <div class="field"><label>Personal statement (optional)</label><textarea id="aStatement"
+                    maxlength="2000"></textarea></div>
+            <button class="btn wide" id="aSubmit">Submit application</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script>
+        const PROGRAMS = ["Business & IT", "Computer Science", "Engineering", "Medicine", "Arts & Humanities"];
+        const STATUS = {
+            pending: "Under review", interview: "Interview scheduled", accepted: "Accepted",
+            rejected: "Not successful", cancelled: "Interview cancelled", withdrawn: "Withdrawn"
+        };
+
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        const fmt = iso => new Date(String(iso).slice(0, 10) + "T00:00:00").toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+
+        let token = localStorage.getItem("sh_token");
+        let authMode = "login";
+        let today = new Date();
+        let scholarships = [];
+
+        function toast(msg) {
+            const t = $("toast");
+            t.textContent = msg;
+            t.classList.remove("hidden");
+            clearTimeout(toast.timer);
+            toast.timer = setTimeout(() => t.classList.add("hidden"), 2800);
+        }
+
+        function retryHtml(msg, fn) {
+            return `<div class="card center">${esc(msg)}<div style="margin-top:12px"><button class="btn" onclick="${fn}()">Try again</button></div></div>`;
+        }
+
+        // Talks to the Flask server. Sends the login token automatically.
+        async function api(path, opts = {}) {
+            const headers = { "Content-Type": "application/json" };
+            if (token) headers.Authorization = "Bearer " + token;
+
+            let res;
+            try {
+                res = await fetch(path, {
+                    method: opts.method || "GET",
+                    headers,
+                    body: opts.body ? JSON.stringify(opts.body) : undefined
+                });
+            } catch (e) {
+                throw new Error("Cannot reach the server. Is app.py running?");
+            }
+
+            const data = await res.json().catch(() => ({}));
+
+            if (res.status === 401 && token && !path.includes("/login")) {
+                logout(true);
+                throw new Error("Please log in again.");
+            }
+            if (!res.ok) throw new Error(data.error || "Something went wrong.");
+            return data;
+        }
+
+        // ---------- Login / register ----------
+
+        function showAuth() {
+            $("authView").classList.remove("hidden");
+            $("mainView").classList.add("hidden");
+        }
+
+        function showMain() {
+            $("authView").classList.add("hidden");
+            $("mainView").classList.remove("hidden");
+            showTab("scholarships");
+        }
+
+        function setAuthMode(mode) {
+            authMode = mode;
+            const reg = mode === "register";
+            $("fName").classList.toggle("hidden", !reg);
+            $("authBtn").textContent = reg ? "Create account" : "Log in";
+            $("authSwitch").textContent = reg ? "Already have an account? Log in" : "New student? Create an account";
+            $("authErr").textContent = "";
+        }
+
+        $("authSwitch").onclick = () => setAuthMode(authMode === "login" ? "register" : "login");
+
+        $("authBtn").onclick = async () => {
+            $("authErr").textContent = "";
+            const body = { email: $("email").value.trim(), password: $("password").value };
+            const path = authMode === "register" ? "/api/student/register" : "/api/student/login";
+            if (authMode === "register") body.name = $("name").value.trim();
+
+            try {
+                const data = await api(path, { method: "POST", body });
+                token = data.token;
+                localStorage.setItem("sh_token", token);
+                showMain();
+            } catch (e) {
+                $("authErr").textContent = e.message;
+            }
+        };
+
+        async function logout(silent) {
+            if (!silent && token) {
+                try { await api("/api/student/logout", { method: "POST" }); } catch (e) { }
+            }
+            token = null;
+            localStorage.removeItem("sh_token");
+            showAuth();
+            setAuthMode("login");
+        }
+
+        // ---------- Tabs ----------
+
+        document.querySelectorAll(".nav button").forEach(b => {
+            b.onclick = () => showTab(b.dataset.tab);
+        });
+
+        function showTab(tab) {
+            document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+            $("tabScholarships").classList.toggle("hidden", tab !== "scholarships");
+            $("tabApplications").classList.toggle("hidden", tab !== "applications");
+            $("tabProfile").classList.toggle("hidden", tab !== "profile");
+
+            const titles = { scholarships: "Scholarships", applications: "My Applications", profile: "Profile" };
+            $("topTitle").textContent = titles[tab];
+
+            if (tab === "scholarships") loadScholarships();
+            if (tab === "applications") loadApplications();
+            if (tab === "profile") loadProfile();
+        }
+
+        // ---------- Scholarships ----------
+
+        async function loadScholarships() {
+            const box = $("tabScholarships");
+            box.innerHTML = '<p class="muted">Loading...</p>';
+            try {
+                const data = await api("/api/scholarships");
+                today = new Date(data.today + "T00:00:00");
+                scholarships = data.scholarships;
+
+                box.innerHTML = `<h2>Available scholarships</h2>
+      <div class="muted" style="margin-bottom:16px">Today: ${fmt(data.today)}</div>` +
+                    scholarships.map(s => {
+                        const days = Math.round((new Date(s.deadline + "T00:00:00") - today) / 86400000);
+                        return `<div class="card">
+          <div class="row">
+            <div class="title">${esc(s.name)}</div>
+            <span class="chip ${s.open ? "open" : "closed"}">${s.open ? "Open" : "Closed"}</span>
+          </div>
+          <div class="muted" style="margin:8px 0 10px">
+            ${s.open ? `Deadline: ${fmt(s.deadline)} (${days} days left)` : `Closed on ${fmt(s.deadline)}`}
+          </div>
+          <div class="right">
+            <button class="btn" ${s.open ? "" : "disabled"} data-apply="${esc(s.name)}">${s.open ? "Apply" : "Closed"}</button>
+          </div>
+        </div>`;
+                    }).join("");
+
+                box.querySelectorAll("[data-apply]").forEach(b => {
+                    b.onclick = () => openApply(b.dataset.apply);
+                });
+            } catch (e) {
+                box.innerHTML = retryHtml(e.message, "loadScholarships");
+            }
+        }
+
+        // ---------- Apply form ----------
+
+        function openApply(name) {
+            const open = scholarships.filter(s => s.open);
+            $("aScholarship").innerHTML = open
+                .map(s => `<option ${s.name === name ? "selected" : ""}>${esc(s.name)}</option>`).join("");
+            $("aProgram").innerHTML = '<option value="">Select a program</option>' +
+                PROGRAMS.map(p => `<option>${esc(p)}</option>`).join("");
+            $("aGpa").value = "";
+            $("aStatement").value = "";
+            $("eProgram").classList.add("hidden");
+            $("eGpa").classList.add("hidden");
+            $("applySheet").classList.remove("hidden");
+        }
+
+        $("applyClose").onclick = () => $("applySheet").classList.add("hidden");
+
+        $("aSubmit").onclick = async () => {
+            const program = $("aProgram").value;
+            const gpa = parseFloat($("aGpa").value);
+            const gpaOk = !isNaN(gpa) && gpa >= 0 && gpa <= 4;
+
+            $("eProgram").classList.toggle("hidden", !!program);
+            $("eGpa").classList.toggle("hidden", gpaOk);
+            if (!program || !gpaOk) return;
+
+            $("aSubmit").disabled = true;
+            try {
+                await api("/api/student/applications", {
+                    method: "POST",
+                    body: {
+                        scholarship: $("aScholarship").value,
+                        program,
+                        gpa: $("aGpa").value,
+                        statement: $("aStatement").value.trim()
+                    }
+                });
+                $("applySheet").classList.add("hidden");
+                toast("Application submitted.");
+                showTab("applications");
+            } catch (e) {
+                toast(e.message);
+            } finally {
+                $("aSubmit").disabled = false;
+            }
+        };
+
+        // ---------- My Applications ----------
+
+        async function loadApplications() {
+            const box = $("tabApplications");
+            box.innerHTML = '<p class="muted">Loading...</p>';
+            try {
+                const apps = await api("/api/student/applications");
+                if (!apps.length) {
+                    box.innerHTML = '<p class="muted center">You have not applied for any scholarship yet.</p>';
+                    return;
+                }
+
+                box.innerHTML = apps.map(a => `
+      <div class="card">
+        <div class="title">${esc(a.scholarship)}</div>
+        <div class="status">Status: ${esc(STATUS[a.status] || a.status)}</div>
+        ${a.status === "interview" && a.interview_date
+                        ? `<div>Interview: ${fmt(a.interview_date)} at ${esc(a.interview_time)}</div>` : ""}
+        <div class="muted">Program: ${esc(a.program)} &nbsp; GPA: ${esc(a.gpa)}</div>
+        <div class="muted">Submitted: ${fmt(a.submitted_at)}</div>
+        ${a.status === "pending"
+                        ? `<div class="right"><button class="btn ghost" data-withdraw="${a.id}">Withdraw</button></div>` : ""}
+      </div>`).join("");
+
+                box.querySelectorAll("[data-withdraw]").forEach(b => {
+                    b.onclick = () => withdraw(b.dataset.withdraw);
+                });
+            } catch (e) {
+                box.innerHTML = retryHtml(e.message, "loadApplications");
+            }
+        }
+
+        async function withdraw(id) {
+            if (!confirm("Withdraw this application? This cannot be undone.")) return;
+            try {
+                await api(`/api/student/applications/${id}/withdraw`, { method: "POST" });
+                toast("Application withdrawn.");
+                loadApplications();
+            } catch (e) {
+                toast(e.message);
+            }
+        }
+
+        // ---------- Profile ----------
+
+        async function loadProfile() {
+            const box = $("tabProfile");
+            box.innerHTML = '<p class="muted">Loading...</p>';
+            try {
+                const me = await api("/api/student/me");
+                box.innerHTML = `
+      <div class="center">
+        <div class="avatar">${esc(me.name.charAt(0).toUpperCase())}</div>
+        <h2>${esc(me.name)}</h2>
+        <div class="muted">${esc(me.email)}</div>
+        <div style="margin-top:28px"><button class="btn" id="logoutBtn">Log out</button></div>
+      </div>`;
+                $("logoutBtn").onclick = () => logout();
+            } catch (e) {
+                box.innerHTML = retryHtml(e.message, "loadProfile");
+            }
+        }
+
+        // ---------- Start ----------
+
+        if (token) {
+            showMain();
+        } else {
+            showAuth();
+            setAuthMode("login");
+        }
+    </script>
+</body>
+
+</html>

@@ -5,17 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ScholarHub | Admin</title>
-    <link rel="stylesheet" href="admin-style.css">
     <style>
         :root {
             --ink: #1b2a41;
             --muted: #5b6b82;
             --primary: #2355d6;
-            --teal: #1fa88f;
+            --primary-d: #1a42a8;
+            --teal: #12806c;
             --red: #d64545;
+            --amber: #b7791f;
+            --gray: #6b7280;
             --border: #e6eaf2;
-            --bg: #fdfbf7;
+            --bg: #f6f8fc;
             --surface: #ffffff;
+            --radius: 14px;
+            --shadow: 0 1px 2px rgba(27, 42, 65, .05), 0 8px 24px rgba(27, 42, 65, .06);
         }
 
         * {
@@ -28,38 +32,65 @@
             font-family: "Segoe UI", system-ui, Arial, sans-serif;
             background: var(--bg);
             color: var(--ink);
-            padding: 40px 5%;
+            font-size: 15px;
+            line-height: 1.5;
         }
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 34px;
+        .hidden {
+            display: none !important;
         }
 
-        h1 {
-            font-size: 1.9rem;
-            margin-bottom: 6px;
+        .wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
         }
 
-        h2 {
-            font-size: 1.3rem;
-            margin-bottom: 6px;
-        }
-
-        .sub {
+        .muted {
             color: var(--muted);
             font-size: .92rem;
-            margin-bottom: 14px;
+        }
+
+        /* Top bar */
+        .top {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        .top .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding-top: 16px;
+            padding-bottom: 16px;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .brand span {
+            color: var(--primary);
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
         }
 
         .back {
             color: var(--primary);
             text-decoration: none;
             font-weight: 600;
+            font-size: .92rem;
         }
 
         .pill {
@@ -68,33 +99,220 @@
             padding: 6px 14px;
             border-radius: 999px;
             font-weight: 600;
+            font-size: .85rem;
+        }
+
+        /* Buttons */
+        .btn {
+            border: 1px solid transparent;
+            border-radius: 10px;
+            padding: 9px 16px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+        .btn:disabled {
+            opacity: .55;
+            cursor: default;
+        }
+
+        .btn.sm {
+            padding: 6px 12px;
+            font-size: .85rem;
+        }
+
+        .btn.full {
+            width: 100%;
+        }
+
+        .btn.primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn.primary:hover:not(:disabled) {
+            background: var(--primary-d);
+        }
+
+        .btn.outline {
+            background: #fff;
+            border-color: var(--border);
+            color: var(--ink);
+        }
+
+        .btn.outline:hover {
+            background: #f9fafb;
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--primary);
+        }
+
+        .btn.ghost:hover {
+            background: #eef3ff;
+        }
+
+        .btn.danger {
+            background: #fff;
+            border-color: #f5c2c2;
+            color: var(--red);
+        }
+
+        .btn.danger:hover {
+            background: #fdf0f0;
+        }
+
+        .link {
+            background: none;
+            border: 0;
+            color: var(--primary);
+            cursor: pointer;
+            font: inherit;
             font-size: .9rem;
+            padding: 0;
+            margin-top: 10px;
         }
 
-        section {
-            margin-bottom: 44px;
+        /* Forms */
+        label {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: .9rem;
+            font-weight: 600;
+            margin-bottom: 14px;
         }
 
-        .table-wrap {
+        input,
+        select {
+            font: inherit;
+            font-weight: 400;
+            padding: 9px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--ink);
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px #e0e8ff;
+        }
+
+        .msg {
+            font-size: .9rem;
+            min-height: 1.3em;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .msg.err {
+            color: var(--red);
+        }
+
+        .msg.ok {
+            color: var(--teal);
+        }
+
+        /* Login */
+        .login-wrap {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 18px;
-            box-shadow: 0 10px 30px rgba(27, 42, 65, .08);
+            padding: 36px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Layout */
+        main {
+            padding: 28px 0 60px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        .sec-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .stat {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: .85rem;
+            font-weight: 600;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.8rem;
+            margin-top: 4px;
+        }
+
+        /* Tables */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
             overflow-x: auto;
+        }
+
+        .card+.card {
+            margin-top: 16px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 820px;
+            min-width: 760px;
         }
 
         th,
         td {
             text-align: left;
-            padding: 14px 18px;
+            padding: 13px 16px;
             border-bottom: 1px solid var(--border);
-            font-size: .94rem;
+            font-size: .92rem;
             vertical-align: middle;
         }
 
@@ -103,7 +321,7 @@
             color: var(--muted);
             font-weight: 600;
             text-transform: uppercase;
-            font-size: .78rem;
+            font-size: .75rem;
             letter-spacing: .06em;
         }
 
@@ -111,109 +329,180 @@
             border-bottom: none;
         }
 
-        .statement {
-            max-width: 260px;
-            color: var(--muted);
-            font-size: .88rem;
+        td input[type=date] {
+            padding: 7px 10px;
         }
 
-        .msg {
-            padding: 30px;
+        td select {
+            padding: 7px 10px;
+        }
+
+        .row-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .empty {
             text-align: center;
             color: var(--muted);
+            padding: 32px;
         }
 
-        input[type=date],
-        input[type=password] {
-            padding: 10px 12px;
-            border: 1.5px solid var(--border);
-            border-radius: 10px;
-            font: inherit;
-            background: var(--bg);
+        .sub-note {
+            display: block;
+            color: var(--muted);
+            font-size: .8rem;
+            margin-top: 4px;
         }
 
-        input:focus {
-            outline: none;
-            border-color: var(--primary);
+        .expired {
+            color: var(--red);
         }
 
-        button {
-            font: inherit;
-            font-weight: 600;
-            cursor: pointer;
-            border: none;
-            border-radius: 10px;
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: .78rem;
+            font-weight: 700;
         }
 
-        button.save,
-        button.login {
-            background: var(--primary);
-            color: #fff;
-            padding: 9px 18px;
+        .s-pending {
+            background: #fdf3dc;
+            color: var(--amber);
         }
 
-        button.save:hover,
-        button.login:hover {
-            background: #1a42a8;
-        }
-
-        button:disabled {
-            opacity: .6;
-            cursor: default;
-        }
-
-        button.ghost {
-            background: #fff;
-            color: var(--ink);
-            border: 1px solid var(--border);
-            padding: 9px 16px;
-        }
-
-        .open {
+        .s-accepted {
+            background: #dcf5ef;
             color: var(--teal);
-            font-weight: 600;
         }
 
-        .closed {
+        .s-interview {
+            background: #eaf0ff;
+            color: var(--primary);
+        }
+
+        .s-rejected {
+            background: #fde8e8;
             color: var(--red);
-            font-weight: 600;
         }
 
-        .note {
-            min-height: 1.4em;
-            margin-top: 12px;
-            font-size: .92rem;
-            font-weight: 600;
+        .s-cancelled {
+            background: #eef0f4;
+            color: var(--gray);
         }
 
-        .login-card {
-            max-width: 380px;
-            margin: 60px auto;
-            background: var(--surface);
-            border: 1px solid var(--border);
+        /* Add scholarship panel */
+        .add-panel {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px 16px;
+            align-items: end;
+        }
+
+        .add-panel label {
+            margin-bottom: 0;
+        }
+
+        .add-panel .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filters input {
+            min-width: 260px;
+        }
+
+        /* Dialogs */
+        dialog {
+            border: 0;
             border-radius: 18px;
-            padding: 36px;
-            box-shadow: 0 10px 30px rgba(27, 42, 65, .08);
+            padding: 28px;
+            width: min(440px, 92vw);
+            box-shadow: 0 24px 60px rgba(15, 23, 42, .25);
         }
 
-        .login-card h2 {
-            margin-bottom: 8px;
+        dialog::backdrop {
+            background: rgba(15, 23, 42, .45);
         }
 
-        .login-card input {
+        dialog h3 {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        dialog input {
             width: 100%;
-            margin: 14px 0 12px;
         }
 
-        .login-card button {
-            width: 100%;
+        .dlg-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 10px;
         }
 
-        .field-note {
-            min-height: 1.4em;
-            color: var(--red);
-            font-size: .9rem;
+        dl {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 10px 14px;
+            margin: 10px 0 4px;
+            font-size: .92rem;
+        }
+
+        dt {
+            color: var(--muted);
             font-weight: 600;
+        }
+
+        dd {
+            word-break: break-word;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #111827;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: .92rem;
+            opacity: 0;
+            transition: .25s;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.err {
+            background: var(--red);
+        }
+
+        @media (max-width:640px) {
+            .wrap {
+                padding: 0 14px;
+            }
+
+            .filters input {
+                min-width: 100%;
+            }
         }
     </style>
 </head>
@@ -221,249 +510,594 @@
 <body>
 
     <!-- LOGIN -->
-    <div id="loginBox" class="login-card" style="display:none">
-        <h2>Admin login</h2>
-        <p class="sub">Enter the admin password to view applications and change deadlines.</p>
-        <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-        <div class="field-note" id="loginMsg"></div>
-        <button class="login" id="loginBtn">Log in</button>
+    <div id="loginView" class="login-wrap hidden">
+        <div class="login-card">
+            <div class="brand" style="font-size:1.3rem;margin-bottom:4px">ScholarHub <span>Admin</span></div>
+            <p class="muted">Admin access only. Please log in.</p>
+            <div style="margin-top:22px">
+                <label>Password
+                    <input id="password" type="password" placeholder="Admin password" autocomplete="current-password">
+                </label>
+                <button class="btn primary full" id="loginBtn">Log in</button>
+                <button class="link" id="forgotBtn">Forgot password?</button>
+                <div class="msg" id="loginMsg"></div>
+            </div>
+        </div>
     </div>
 
-    <!-- ADMIN CONTENT (shown only after login) -->
-    <div id="adminArea" style="display:none">
-        <header>
-            <div>
-                <h1>Admin</h1>
-                <a class="back" href="/">← Back to website</a>
-            </div>
-            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-                <span class="pill" id="today">Loading date…</span>
-                <button class="ghost" id="logoutBtn">Log out</button>
+    <!-- DASHBOARD -->
+    <div id="dashView" class="hidden">
+        <header class="top">
+            <div class="wrap">
+                <div>
+                    <div class="brand">ScholarHub <span>Admin</span></div>
+                    <a class="back" href="/">← Back to website</a>
+                </div>
+                <div class="top-actions">
+                    <span class="pill" id="today">—</span>
+                    <button class="btn outline" id="changePassBtn">Change password</button>
+                    <button class="btn outline" id="logoutBtn">Log out</button>
+                </div>
             </div>
         </header>
-
-        <section>
-            <h2>Scholarship deadlines</h2>
-            <p class="sub">Pick a new date and press Save to extend a deadline. Deadlines cannot be set in the past.</p>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Scholarship</th>
-                            <th>Deadline</th>
-                            <th>Status</th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody id="dlRows">
-                        <tr>
-                            <td colspan="4" class="msg">Loading…</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="note" id="dlMsg"></div>
+        <section id="scholarshipStatus">
+            <h2>Scholarships</h2>
+            <table class="sch-table">
+                <thead>
+                    <tr>
+                        <th>Scholarship</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                        <th>Days left</th>
+                        <th>Applications</th>
+                        <th>Change deadline</th>
+                    </tr>
+                </thead>
+                <tbody id="schBody"></tbody>
+            </table>
         </section>
-
-        <section>
-            <h2>Applications</h2>
-            <p class="sub" id="count">Loading…</p>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Program</th>
-                            <th>GPA</th>
-                            <th>Scholarship</th>
-                            <th>Statement</th>
-                            <th>Submitted</th>
-                        </tr>
-                    </thead>
-                    <tbody id="rows">
-                        <tr>
-                            <td colspan="8" class="msg">Loading…</td>
-                        </tr>
-                    </tbody>
-                </table>
+        <main class="wrap">
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat"><span>Total applications</span><strong id="sTotal">0</strong></div>
+                <div class="stat"><span>Pending</span><strong id="sPending">0</strong></div>
+                <div class="stat"><span>Interview</span><strong id="sInterview">0</strong></div>
+                <div class="stat"><span>Accepted</span><strong id="sAccepted">0</strong></div>
+                <div class="stat"><span>Rejected</span><strong id="sRejected">0</strong></div>
             </div>
-        </section>
+
+            <!-- Scholarships -->
+            <section>
+                <div class="sec-head">
+                    <div>
+                        <h2>Scholarships</h2>
+                        <p class="muted">Change the deadline, set the status, then press Save. "Not open" scholarships
+                            are hidden from the website.</p>
+                    </div>
+                    <button class="btn primary" id="addToggle">+ Add scholarship</button>
+                </div>
+
+                <div class="card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Scholarship</th>
+                                <th>Deadline</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="scholarshipRows">
+                            <tr>
+                                <td colspan="4" class="empty">Loading…</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="msg" id="scholarshipMsg"></div>
+                <!-- Add scholarship panel -->
+                <div class="card hidden" id="addPanel" style="margin-top:16px">
+                    <form id="addForm" class="add-panel">
+                        <label>Scholarship name
+                            <input name="scholarshipName" type="text" required
+                                placeholder="e.g. Merit Scholarship 2027">
+                        </label>
+                        <label>Deadline
+                            <input name="deadline" type="date" required>
+                        </label>
+                        <label>Status
+                            <select name="status">
+                                <option value="open">Open</option>
+                                <option value="closed">Not open</option>
+                            </select>
+                        </label>
+                        <div class="actions">
+                            <button type="button" class="btn outline" id="cancelAdd">Cancel</button>
+                            <button class="btn primary" type="submit">Save</button>
+                        </div>
+                    </form>
+                    <div class="msg" id="addMsg" style="padding:0 20px 16px"></div>
+                </div>
+            </section>
+
+            <!-- Applications -->
+            <section>
+                <div class="sec-head">
+                    <div>
+                        <h2>Applications</h2>
+                        <p class="muted" id="count">Loading…</p>
+                    </div>
+                    <div class="filters">
+                        <input id="search" type="search" placeholder="Search by name or email">
+                        <select id="statusFilter">
+                            <option value="">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="accepted">Accepted</option>
+                            <option value="interview">Interview</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Program</th>
+                                <th>GPA</th>
+                                <th>Scholarship</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows">
+                            <tr>
+                                <td colspan="8" class="empty">Loading…</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
     </div>
 
+    <!-- Interview dialog -->
+    <dialog id="interviewDialog">
+        <form id="interviewForm">
+            <h3>Schedule interview</h3>
+            <p class="muted" id="interviewName"></p>
+            <div style="margin-top:18px">
+                <label>Date<input type="date" name="date" required></label>
+                <label>Time<input type="time" name="time" required></label>
+            </div>
+            <div class="dlg-actions">
+                <button type="button" class="btn outline" data-close>Close</button>
+                <button class="btn primary">Send email</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Detail dialog -->
+    <dialog id="detailDialog">
+        <h3>Application details</h3>
+        <dl id="detailBody"></dl>
+        <div class="dlg-actions"><button type="button" class="btn outline" data-close>Close</button></div>
+    </dialog>
+
+    <!-- Change password dialog -->
+    <dialog id="passDialog">
+        <form id="passForm">
+            <h3>Change password</h3>
+            <div style="margin-top:16px">
+                <label>Current password<input type="password" name="old" required></label>
+                <label>New password (at least 6 characters)<input type="password" name="new" minlength="6"
+                        required></label>
+            </div>
+            <div class="msg err" id="passMsg"></div>
+            <div class="dlg-actions">
+                <button type="button" class="btn outline" data-close>Close</button>
+                <button class="btn primary">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Reset password dialog (opened from the email link) -->
+    <dialog id="resetDialog">
+        <form id="resetForm">
+            <h3>Set a new password</h3>
+            <p class="muted">This link is valid for 30 minutes.</p>
+            <div style="margin-top:16px">
+                <label>New password (at least 6 characters)<input type="password" name="new" minlength="6"
+                        required></label>
+            </div>
+            <div class="msg err" id="resetMsg"></div>
+            <div class="dlg-actions">
+                <button type="button" class="btn outline" data-close>Close</button>
+                <button class="btn primary">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div class="toast" id="toast"></div>
+
     <script>
-        // Escapes text so that user input can never inject HTML into this page.
-        function esc(value) {
-            return String(value ?? '').replace(/[&<>"']/g, c => (
-                { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
-            ));
+        const $ = id => document.getElementById(id);
+        const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const fmtDate = s => s ? new Date(s + 'T00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+        const STATUS_LABEL = { pending: 'Pending', accepted: 'Accepted', interview: 'Interview', rejected: 'Rejected', cancelled: 'Cancelled' };
+
+        let TODAY = '';
+        let apps = [];
+        let activeApp = null;
+        let resetToken = null;
+
+        function toast(text, type = 'ok') {
+            const t = $('toast');
+            t.textContent = text;
+            t.className = 'toast show' + (type === 'err' ? ' err' : '');
+            clearTimeout(t._h);
+            t._h = setTimeout(() => t.className = 'toast', 3000);
         }
 
-        const loginBox = document.getElementById('loginBox');
-        const adminArea = document.getElementById('adminArea');
+        function setMsg(el, text, ok = false) {
+            el.textContent = text;
+            el.className = 'msg ' + (ok ? 'ok' : 'err');
+        }
 
+        async function api(path, opts = {}) {
+            const res = await fetch(path, { headers: { 'Content-Type': 'application/json' }, ...opts });
+            let data = {};
+            try { data = await res.json(); } catch { }
+            if (res.status === 401 && path !== '/api/login') { showLogin(); throw new Error('Please log in.'); }
+            if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+            return data;
+        }
+
+        // ---------- Views ----------
         function showLogin() {
-            adminArea.style.display = 'none';
-            loginBox.style.display = 'block';
-            document.getElementById('password').value = '';
-            document.getElementById('password').focus();
+            $('dashView').classList.add('hidden');
+            $('loginView').classList.remove('hidden');
+            $('password').value = '';
+            $('password').focus();
         }
 
         function showAdmin() {
-            loginBox.style.display = 'none';
-            adminArea.style.display = 'block';
-            loadDeadlines();
-            loadApplications();
+            $('loginView').classList.add('hidden');
+            $('dashView').classList.remove('hidden');
+            loadScholarships().catch(e => toast(e.message, 'err'));
+            loadApps().catch(e => toast(e.message, 'err'));
         }
 
-        // ---------- Login and logout ----------
-        async function doLogin() {
-            const btn = document.getElementById('loginBtn');
-            const msg = document.getElementById('loginMsg');
-            const password = document.getElementById('password').value;
-            msg.textContent = '';
-            if (!password) { msg.textContent = 'Enter the password.'; return; }
-
-            btn.disabled = true;
+        // ---------- Login / forgot / logout ----------
+        async function login() {
+            const pw = $('password').value;
+            $('loginMsg').textContent = '';
+            if (!pw) return setMsg($('loginMsg'), 'Please enter the password.');
+            $('loginBtn').disabled = true;
             try {
-                const res = await fetch('/api/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ password })
-                });
-                if (res.ok) {
-                    showAdmin();
-                } else {
-                    const result = await res.json();
-                    msg.textContent = result.error || 'Log in failed.';
-                }
-            } catch (err) {
-                msg.textContent = 'Server not reachable. Is app.py running?';
+                await api('/api/login', { method: 'POST', body: JSON.stringify({ password: pw }) });
+                showAdmin();
+            } catch (e) {
+                setMsg($('loginMsg'), e.message);
             } finally {
-                btn.disabled = false;
+                $('loginBtn').disabled = false;
             }
         }
 
-        document.getElementById('loginBtn').addEventListener('click', doLogin);
-        document.getElementById('password').addEventListener('keydown', e => {
-            if (e.key === 'Enter') doLogin();
+        $('loginBtn').addEventListener('click', login);
+        $('password').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+
+        $('forgotBtn').addEventListener('click', async () => {
+            try {
+                const d = await api('/api/forgot-password', { method: 'POST' });
+                setMsg($('loginMsg'), d.message, true);
+            } catch (e) {
+                setMsg($('loginMsg'), e.message);
+            }
         });
 
-        document.getElementById('logoutBtn').addEventListener('click', async () => {
-            await fetch('/api/logout', { method: 'POST' });
+        $('logoutBtn').addEventListener('click', async () => {
+            await api('/api/logout', { method: 'POST' }).catch(() => { });
             showLogin();
         });
 
-        // ---------- Deadlines ----------
-        async function loadDeadlines() {
-            const tbody = document.getElementById('dlRows');
-            try {
-                const res = await fetch('/api/scholarships');
-                if (!res.ok) throw new Error('Server error');
-                const data = await res.json();
+        // ---------- Scholarships ----------
+        async function loadScholarships() {
+            const d = await api('/api/admin/scholarships');
+            TODAY = d.today;
+            $('today').textContent = 'Today (Pakistan): ' + fmtDate(TODAY);
+            $('addForm').deadline.min = TODAY;
 
-                document.getElementById('today').textContent = 'Today (Pakistan): ' + data.today;
-
-                tbody.innerHTML = data.scholarships.map(s => `
-        <tr>
-          <td>${esc(s.name)}</td>
-          <td><input type="date" min="${esc(data.today)}" value="${esc(s.deadline)}" data-name="${esc(s.name)}"></td>
-          <td class="${s.open ? 'open' : 'closed'}">${s.open ? 'Open' : 'Closed'}</td>
-          <td><button class="save" data-name="${esc(s.name)}">Save</button></td>
-        </tr>`).join('');
-            } catch (err) {
-                tbody.innerHTML = '<tr><td colspan="4" class="msg">Could not load deadlines. Is app.py running?</td></tr>';
-            }
+            $('scholarshipRows').innerHTML = d.scholarships.length
+                ? d.scholarships.map(s => `
+      <tr>
+        <td>${esc(s.name)}</td>
+        <td>
+          <input type="date" min="${esc(TODAY)}" value="${esc(s.deadline)}" data-field="deadline">
+          ${s.expired ? '<span class="sub-note expired">Deadline has passed</span>' : ''}
+        </td>
+        <td>
+          <select data-field="status">
+            <option value="open" ${s.is_open ? 'selected' : ''}>Open</option>
+            <option value="closed" ${s.is_open ? '' : 'selected'}>Not open</option>
+          </select>
+        </td>
+        <td><button class="btn primary sm" data-save="${esc(s.name)}">Save</button></td>
+      </tr>`).join('')
+                : '<tr><td colspan="4" class="empty">No scholarships yet.</td></tr>';
         }
 
-        document.getElementById('dlRows').addEventListener('click', async (e) => {
-            const btn = e.target.closest('button.save');
+        $('scholarshipRows').addEventListener('click', async e => {
+            const btn = e.target.closest('button[data-save]');
             if (!btn) return;
 
-            const name = btn.dataset.name;
-            const value = btn.closest('tr').querySelector('input[type=date]').value;
-            const msg = document.getElementById('dlMsg');
-            msg.textContent = '';
+            const name = btn.dataset.save;
+            const row = btn.closest('tr');
+            const deadline = row.querySelector('[data-field="deadline"]').value;
+            const isOpen = row.querySelector('[data-field="status"]').value === 'open';
 
-            if (!value) {
-                msg.textContent = 'Pick a date first.';
-                msg.style.color = 'var(--red)';
-                return;
-            }
+            if (!deadline) return setMsg($('scholarshipMsg'), 'Please choose a deadline.');
+            if (deadline < TODAY) return setMsg($('scholarshipMsg'), 'The deadline cannot be in the past.');
 
             btn.disabled = true;
             try {
-                const res = await fetch('/api/scholarships/' + encodeURIComponent(name), {
+                await api('/api/scholarships/' + encodeURIComponent(name), {
                     method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ deadline: value })
+                    body: JSON.stringify({ deadline, is_open: isOpen })
                 });
-                const result = await res.json();
-                if (res.status === 401) {
-                    showLogin();
-                    return;
-                }
-                if (res.ok) {
-                    msg.textContent = `Saved: ${name} now closes on ${value}.`;
-                    msg.style.color = 'var(--teal)';
-                    await loadDeadlines();
-                } else {
-                    msg.textContent = result.error || 'Could not save.';
-                    msg.style.color = 'var(--red)';
-                }
+                setMsg($('scholarshipMsg'), `"${name}" saved.`, true);
+                await loadScholarships();
             } catch (err) {
-                msg.textContent = 'Server not reachable. Is app.py running?';
-                msg.style.color = 'var(--red)';
+                setMsg($('scholarshipMsg'), err.message);
             } finally {
                 btn.disabled = false;
+            }
+        });
+
+        $('addToggle').addEventListener('click', () => {
+            $('addPanel').classList.toggle('hidden');
+            setMsg($('addMsg'), '');
+        });
+
+        $('cancelAdd').addEventListener('click', () => {
+            $('addForm').reset();
+            $('addPanel').classList.add('hidden');
+        });
+
+        $('addForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const f = e.target;
+            const name = f.scholarshipName.value.trim();
+            const deadline = f.deadline.value;
+            const isOpen = f.status.value === 'open';
+
+            if (!deadline) return setMsg($('addMsg'), 'Please choose a deadline.');
+            if (deadline < TODAY) return setMsg($('addMsg'), 'The deadline cannot be in the past.');
+
+            try {
+                await api('/api/scholarships', {
+                    method: 'POST',
+                    body: JSON.stringify({ name, deadline, is_open: isOpen })
+                });
+                f.reset();
+                $('addPanel').classList.add('hidden');
+                setMsg($('scholarshipMsg'), `"${name}" added.`, true);
+                await loadScholarships();
+            } catch (err) {
+                setMsg($('addMsg'), err.message);
             }
         });
 
         // ---------- Applications ----------
-        async function loadApplications() {
-            const rows = document.getElementById('rows');
-            const count = document.getElementById('count');
-            try {
-                const res = await fetch('/api/applications');
-                if (res.status === 401) { showLogin(); return; }
-                if (!res.ok) throw new Error('Server error');
-                const data = await res.json();
+        async function loadApps() {
+            apps = await api('/api/applications');
+            renderStats();
+            renderApps();
+        }
 
-                count.textContent = data.length + (data.length === 1 ? ' application' : ' applications');
+        function renderStats() {
+            const count = s => apps.filter(a => a.status === s).length;
+            $('sTotal').textContent = apps.length;
+            $('sPending').textContent = count('pending');
+            $('sInterview').textContent = count('interview');
+            $('sAccepted').textContent = count('accepted');
+            $('sRejected').textContent = count('rejected');
+        }
 
-                if (data.length === 0) {
-                    rows.innerHTML = '<tr><td colspan="8" class="msg">No applications yet.</td></tr>';
-                    return;
-                }
-
-                rows.innerHTML = data.map(a => `
-        <tr>
-          <td>${esc(a.id)}</td>
-          <td>${esc(a.name)}</td>
-          <td>${esc(a.email)}</td>
-          <td>${esc(a.program)}</td>
-          <td>${esc(a.gpa)}</td>
-          <td>${esc(a.scholarship)}</td>
-          <td class="statement">${esc(a.statement)}</td>
-          <td>${esc(a.submitted_at.replace('T', ' ').slice(0, 16))}</td>
-        </tr>`).join('');
-            } catch (err) {
-                count.textContent = 'Error';
-                rows.innerHTML = '<tr><td colspan="8" class="msg">Could not load applications. Is app.py running?</td></tr>';
+        function actionButtons(a) {
+            const b = (act, label, cls) =>
+                `<button class="btn sm ${cls}" data-act="${act}" data-id="${esc(a.id)}">${label}</button>`;
+            const view = b('view', 'View', 'ghost');
+            switch (a.status) {
+                case 'pending':
+                    return view + b('accept', 'Accept', 'primary') + b('reject', 'Reject', 'danger');
+                case 'accepted':
+                case 'rejected':
+                case 'cancelled':
+                    return view + b('interview', 'Interview', 'primary');
+                case 'interview':
+                    return view + b('interview', 'Reschedule', 'outline') + b('cancel', 'Cancel', 'danger') + b('reject', 'Reject', 'danger');
+                default:
+                    return view;
             }
         }
 
-        // On page load, check whether the admin is already logged in.
-        async function start() {
-            try {
-                const res = await fetch('/api/session');
-                const data = await res.json();
-                if (data.logged_in) showAdmin(); else showLogin();
-            } catch (err) {
-                showLogin();
-                document.getElementById('loginMsg').textContent = 'Server not reachable. Is app.py running?';
+        function renderApps() {
+            const q = $('search').value.trim().toLowerCase();
+            const st = $('statusFilter').value;
+            const list = apps.filter(a =>
+                (!st || a.status === st) &&
+                (!q || (a.name || '').toLowerCase().includes(q) || (a.email || '').toLowerCase().includes(q))
+            );
+
+            $('count').textContent = `${list.length} of ${apps.length} applications`;
+
+            if (!list.length) {
+                $('rows').innerHTML = `<tr><td colspan="8" class="empty">${apps.length ? 'No applications match the filter.' : 'No applications yet.'}</td></tr>`;
+                return;
             }
+
+            $('rows').innerHTML = list.map(a => `
+    <tr>
+      <td>${esc(a.id)}</td>
+      <td>${esc(a.name)}</td>
+      <td>${esc(a.email)}</td>
+      <td>${esc(a.program)}</td>
+      <td>${esc(a.gpa)}</td>
+      <td>${esc(a.scholarship)}</td>
+      <td>
+        <span class="badge s-${esc(a.status)}">${STATUS_LABEL[a.status] || esc(a.status)}</span>
+        ${a.interview_date ? `<span class="sub-note">${fmtDate(a.interview_date)} · ${esc(a.interview_time)}</span>` : ''}
+      </td>
+      <td><div class="row-actions">${actionButtons(a)}</div></td>
+    </tr>`).join('');
+        }
+
+        $('search').addEventListener('input', renderApps);
+        $('statusFilter').addEventListener('change', renderApps);
+
+        $('rows').addEventListener('click', e => {
+            const btn = e.target.closest('button[data-act]');
+            if (!btn) return;
+            const a = apps.find(x => String(x.id) === btn.dataset.id);
+            if (!a) return;
+
+            switch (btn.dataset.act) {
+                case 'view':
+                    return openDetail(a);
+                case 'interview':
+                    return openInterview(a);
+                case 'accept':
+                    if (confirm(`Accept ${a.name}? An email will be sent to the student.`))
+                        return updateStatus(a, 'accepted', btn);
+                    return;
+                case 'reject':
+                    if (confirm(`Reject ${a.name}? An email will be sent to the student.`))
+                        return updateStatus(a, 'rejected', btn);
+                    return;
+                case 'cancel':
+                    if (confirm('Cancel this interview? An email will be sent to the student.'))
+                        return updateStatus(a, 'cancelled', btn);
+                    return;
+            }
+        });
+
+        async function updateStatus(a, status, btn, extra = {}) {
+            if (btn) btn.disabled = true;
+            try {
+                const d = await api(`/api/applications/${encodeURIComponent(a.id)}/status`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ status, ...extra })
+                });
+                toast(d.message);
+                await loadApps();
+            } catch (err) {
+                toast(err.message, 'err');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        // ---------- Interview ----------
+        function openInterview(a) {
+            activeApp = a;
+            const f = $('interviewForm');
+            f.date.value = a.interview_date || '';
+            f.time.value = a.interview_time || '';
+            f.date.min = TODAY;
+            $('interviewName').textContent = `${a.name} — ${a.scholarship}`;
+            $('interviewDialog').showModal();
+        }
+
+        $('interviewForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const f = e.target;
+            if (f.date.value < TODAY) return toast('The interview date cannot be in the past.', 'err');
+            $('interviewDialog').close();
+            await updateStatus(activeApp, 'interview', null, {
+                interview_date: f.date.value,
+                interview_time: f.time.value
+            });
+        });
+
+        // ---------- Detail ----------
+        function openDetail(a) {
+            $('detailBody').innerHTML = `
+    <dt>Name</dt><dd>${esc(a.name)}</dd>
+    <dt>Email</dt><dd>${esc(a.email)}</dd>
+    <dt>Program</dt><dd>${esc(a.program)}</dd>
+    <dt>GPA</dt><dd>${esc(a.gpa)}</dd>
+    <dt>Scholarship</dt><dd>${esc(a.scholarship)}</dd>
+    <dt>Status</dt><dd>${STATUS_LABEL[a.status] || esc(a.status)}</dd>
+    <dt>Statement</dt><dd>${esc(a.statement) || '—'}</dd>
+    <dt>Submitted</dt><dd>${esc((a.submitted_at || '').replace('T', ' ').slice(0, 16))}</dd>`;
+            $('detailDialog').showModal();
+        }
+
+        // ---------- Change password (logged in) ----------
+        $('changePassBtn').addEventListener('click', () => {
+            $('passForm').reset();
+            setMsg($('passMsg'), '');
+            $('passDialog').showModal();
+        });
+
+        $('passForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const f = e.target;
+            try {
+                const d = await api('/api/admin/change-password', {
+                    method: 'POST',
+                    body: JSON.stringify({ old_password: f.old.value, new_password: f.new.value })
+                });
+                $('passDialog').close();
+                toast(d.message);
+            } catch (err) {
+                setMsg($('passMsg'), err.message);
+            }
+        });
+
+        // ---------- Reset password (from email link) ----------
+        function openReset(token) {
+            resetToken = token;
+            $('resetForm').reset();
+            setMsg($('resetMsg'), '');
+            $('resetDialog').showModal();
+        }
+
+        $('resetForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const f = e.target;
+            try {
+                const d = await api('/api/reset-password', {
+                    method: 'POST',
+                    body: JSON.stringify({ token: resetToken, new_password: f.new.value })
+                });
+                $('resetDialog').close();
+                history.replaceState({}, '', location.pathname);
+                setMsg($('loginMsg'), d.message, true);
+            } catch (err) {
+                setMsg($('resetMsg'), err.message);
+            }
+        });
+
+        // ---------- Close dialogs ----------
+        document.querySelectorAll('[data-close]').forEach(b =>
+            b.addEventListener('click', () => b.closest('dialog').close()));
+
+        // ---------- Start ----------
+        async function start() {
+            const token = new URLSearchParams(location.search).get('reset');
+            try {
+                const s = await api('/api/session');
+                if (s.logged_in) showAdmin(); else showLogin();
+            } catch {
+                showLogin();
+                setMsg($('loginMsg'), 'Server is not running. Start app.py first.');
+            }
+            if (token) openReset(token);
         }
 
         start();
